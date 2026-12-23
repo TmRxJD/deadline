@@ -1,0 +1,12 @@
+{
+  "kind": "budget",
+  "transaction": {
+    "id": "draft-progress-1",
+    "action": {
+      "kind": "progress",
+      "task_id": "draft",
+      "basis_points": 5000,
+      "evidence": "The first of two equally sized acceptance milestones passed."
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "four-resource-example",
+  "target": {
+    "kind": "soft",
+    "budget_ms": 30000
+  },
+  "tasks": [
+    {
+      "id": "draft",
+      "phase": "work",
+      "estimate_ms": 5000
+    },
+    {
+      "id": "verification",
+      "phase": "verification",
+      "estimate_ms": 3000,
+      "depends_on": [
+        "draft"
+      ]
+    }
+  ],
+  "budget": {
+    "currency": "USD",
+    "project": {
+      "actor_time_ms": 30000,
+      "tokens": 10000,
+      "cost_micros": 100000,
+      "iterations": 10
+    },
+    "completion_reserve": {
+      "actor_time_ms": 8000,
+      "tokens": 3000,
+      "cost_micros": 30000,
+      "iterations": 3
+    },
+    "tasks": {
+      "draft": {
+        "actor_time_ms": 17000,
+        "tokens": 5000,
+        "cost_micros": 50000,
+        "iterations": 5
+      },
+      "verification": {
+        "actor_time_ms": 8000,
+        "tokens": 3000,
+        "cost_micros": 30000,
+        "iterations": 3
+      },
+      "_coordinator": {
+        "actor_time_ms": 5000,
+        "tokens": 2000,
+        "cost_micros": 20000,
+        "iterations": 2
+      }
+    },
+    "completion_tasks": [
+      "verification"
+    ]
+  }
+}

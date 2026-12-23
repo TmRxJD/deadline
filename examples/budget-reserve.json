@@ -1,0 +1,19 @@
+{
+  "kind": "budget",
+  "transaction": {
+    "id": "draft-worker-1",
+    "action": {
+      "kind": "reserve",
+      "task_id": "draft",
+      "actor": "local-example-worker",
+      "activity": "worker",
+      "maximum": {
+        "actor_time_ms": 8000,
+        "tokens": 2000,
+        "cost_micros": 15000,
+        "iterations": 1
+      },
+      "evidence": "Bounded draft and one model turn."
+    }
+  }
+}

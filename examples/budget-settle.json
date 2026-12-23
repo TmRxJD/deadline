@@ -1,0 +1,24 @@
+{
+  "kind": "budget",
+  "transaction": {
+    "id": "draft-worker-1-settlement",
+    "action": {
+      "kind": "settle",
+      "reservation": "draft-worker-1",
+      "actual": {
+        "actor_time_ms": 4400,
+        "tokens": null,
+        "cost_micros": 1200,
+        "iterations": 1
+      },
+      "meters": [
+        {
+          "stream_id": "example/local-example-worker",
+          "epoch": 0,
+          "receipt_id": "request-1"
+        }
+      ],
+      "evidence": "Elapsed time and price from the approved local request receipt."
+    }
+  }
+}

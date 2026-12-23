@@ -1,0 +1,19 @@
+{
+  "kind": "budget",
+  "transaction": {
+    "id": "approved-transfer-1",
+    "action": {
+      "kind": "transfer",
+      "from": "draft",
+      "to": "verification",
+      "amount": {
+        "actor_time_ms": 1000,
+        "tokens": 500,
+        "cost_micros": 5000,
+        "iterations": 1
+      },
+      "authority": "Project owner approval recorded for this example.",
+      "evidence": "An extra verified run is needed and the draft allocation has slack."
+    }
+  }
+}

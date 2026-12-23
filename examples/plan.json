@@ -1,0 +1,56 @@
+{
+  "id": "agent-delivery",
+  "target": {
+    "kind": "soft",
+    "budget_ms": 1200000
+  },
+  "tasks": [
+    {
+      "id": "implementation",
+      "phase": "work",
+      "estimate_ms": 480000,
+      "assignment": {
+        "requested_model": "implementation-model",
+        "fallback_model": "approved-fallback"
+      },
+      "milestones": [
+        {
+          "id": "first-vertical-slice",
+          "due_elapsed_ms": 240000,
+          "acceptance": "Runnable first entry point and retained check output"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "trim-optional-export",
+          "action": {
+            "kind": "reduce_scope",
+            "omitted": "Optional export view, with explicit approval"
+          },
+          "estimate_ms": 360000,
+          "costs": {
+            "transition_ms": 30000,
+            "incremental_money_micros": 0,
+            "tradeoff": "Leave the optional export view for a follow-up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "phase": "integration",
+      "estimate_ms": 180000,
+      "depends_on": [
+        "implementation"
+      ]
+    },
+    {
+      "id": "verification",
+      "phase": "verification",
+      "estimate_ms": 180000,
+      "depends_on": [
+        "integration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "shares": {
+    "codex_cli": 4,
+    "claude_cli": 1,
+    "agy_gemini": 1,
+    "agy_codex_claude": 1
+  },
+  "quota_max_age_seconds": 900
+}

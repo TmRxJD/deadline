@@ -1,0 +1,6 @@
+/target/
+/.agents/
+/local-evidence/
+/admin.ndjson
+/example-budget.ndjson
+/journal.ndjson

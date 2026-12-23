@@ -1,0 +1,31 @@
+{
+  "task_kind": "code",
+  "estimated_units": 4,
+  "usage": {
+    "codex_cli": {
+      "availability": "ready",
+      "settled_units": 48,
+      "pending_units": 4
+    },
+    "claude_cli": {
+      "availability": "ready",
+      "settled_units": 16,
+      "pending_units": 0
+    },
+    "agy_gemini": {
+      "availability": "ready",
+      "settled_units": 20,
+      "pending_units": 0
+    },
+    "agy_codex_claude": {
+      "availability": "ready",
+      "settled_units": 24,
+      "pending_units": 0
+    },
+    "suno": {
+      "availability": "ready",
+      "settled_units": 0,
+      "pending_units": 0
+    }
+  }
+}

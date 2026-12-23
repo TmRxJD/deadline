@@ -1,0 +1,23 @@
+{
+  "kind": "telemetry",
+  "receipt": {
+    "source": "normalized",
+    "stream_id": "example/local-example-worker",
+    "epoch": 0,
+    "receipt_id": "request-1",
+    "sequence": 1,
+    "observation": {
+      "kind": "usage",
+      "attribution": {
+        "task_id": "draft",
+        "model": "example-model"
+      },
+      "counters": {
+        "input_tokens": 140,
+        "cached_input_tokens": 50,
+        "output_tokens": 70,
+        "reasoning_output_tokens": 20
+      }
+    }
+  }
+}
