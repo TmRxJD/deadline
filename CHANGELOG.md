@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add automatic subscription routing from bounded native quota reads, with 4:1:1:1 default weighting, durable cross-process holds, idempotent settlement, and optional Claude statusline quota capture.
 - Allow private absolute CLI paths for routing when tools such as the Windows Codex desktop CLI are outside the shell's PATH.
 
 ## 0.1.0

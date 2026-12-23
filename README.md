@@ -42,15 +42,30 @@ For usage attribution, capture receipts at actual task boundaries. A shared cumu
 
 The controller forecasts a lower bound through dependencies using your remaining-time estimates. A deadline or budget does not stop work started outside the controller. Have each enrolled caller reserve its maximum before it starts, then settle actual usage with the available evidence. See [binding resource budgets](docs/budget.md) for a complete reserve, record, settle, and transfer example.
 
+### Worked token budget
+
+The [budget example](docs/budget.md#example) starts with 10,000 project tokens. Protect 3,000 for verification, allocate 5,000 to the draft and 2,000 to coordination. Before dispatch, the draft worker requests a 2,000-token maximum. The journal preflight checks project and task allocations, open holds, and the protected completion reserve. Wait for admission before starting the worker.
+
+After the worker reports 210 actual input-plus-output tokens, the settlement charges the matching receipt once and releases the unused 1,790-token hold. An owner-approved transfer can move another 500 unused draft tokens to verification for an extra run. The project remains capped at 10,000. Record unknown consumption as unknown and keep its hold until a receipt can reconcile it. The journal accounts for enrolled callers, and the host controls external execution.
+
 ## Optional worker routing
 
-Install with `cargo install --locked --path . --bin deadline-route`, then try the sample policy and request from the repository root.
+Install with `cargo install --locked --path . --bin deadline-route`. Ask the router to pick and reserve a subscription pool using native quota metadata and shared local usage:
+
+```sh
+deadline-route auto --units 1 --id draft-worker-1
+deadline-route settle --id draft-worker-1 --actual 1
+```
+
+Use `auto --units 1 --preview` for a quota check without a work hold. Automatic mode combines observed quota pressure with a local 4:1:1:1 usage policy. The provider percentages and local usage units measure different things. Before host dispatch, submit the selected work to Deadline budget admission. Measure actual route units and submit settlement when the work ends.
+
+Use the supplied snapshot mode to inspect input or plan music generation:
 
 ```sh
 deadline-route --policy examples/route-policy.json examples/route-request.json
 ```
 
-When `--policy` is omitted, the router reads `~/.config/deadline/routing.json`. Keep real routes and pool data in that private file. The route result is advisory and makes no provider calls. The caller still needs to reserve the proposed work in Deadline and use the host's native permission and dispatch workflow. See [routing policy and request format](docs/routing.md).
+The private policy lives at `~/.config/deadline/routing.json`. Automatic mode has built-in defaults when the file is absent. [Routing setup](docs/routing.md) covers state sharing, native quota sources, and Claude statusline capture.
 
 ## Optional review of administrative wording
 

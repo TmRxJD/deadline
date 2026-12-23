@@ -1,3 +1,5 @@
+mod route_live;
+
 use serde::{Deserialize, Serialize};
 use std::{
     cmp::Ordering,
@@ -13,8 +15,8 @@ use std::{
 };
 
 const USAGE: &str = "Usage: deadline-route [--policy PATH] REQUEST.json\n\
-    Ranks subscriptions from supplied usage and quota snapshots.\n\
-    Defaults to ~/.config/deadline/routing.json. Performs no provider calls.";
+    Manual mode ranks subscriptions from supplied usage and quota snapshots.\n\
+    Manual mode defaults to ~/.config/deadline/routing.json and makes no provider calls.";
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -362,9 +364,12 @@ fn personal_policy_path() -> Result<PathBuf, String> {
 }
 
 fn run(args: Vec<OsString>) -> Result<(), String> {
+    if let Some(result) = route_live::run(&args) {
+        return result;
+    }
     let (policy_path, request_path) = match args.as_slice() {
         [flag] if flag == "--help" || flag == "-h" => {
-            println!("{USAGE}");
+            println!("{USAGE}\n\n{}", route_live::help());
             return Ok(());
         }
         [request] if !request.to_string_lossy().starts_with('-') => {
