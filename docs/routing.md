@@ -25,6 +25,19 @@ The primary sort is ascending `(settled + pending + estimated) / shares`. For eq
 
 The local discovery check looks for `codex`, `claude`, and `agy` in absolute PATH entries and then `~/.local/bin`. On Windows it checks native executables and common CLI shims. Finding an executable checks installation visibility. Record sign-in, model access, and known exhaustion in the usage input. The route name identifies the AGY quota pool for the caller's provider selection.
 
+To use a trusted CLI outside those locations, add an optional `executables` object to your private policy. It accepts absolute paths under the keys `codex`, `claude`, and `agy`. A configured path takes precedence over discovery. If the file is missing or no longer executable, the pool reports `executable_not_found` until you update or remove that entry.
+
+On Windows, a Codex desktop session may put its bundled CLI on a process-specific PATH. If a standalone shell cannot find it, resolve the registered Store package in PowerShell:
+
+```powershell
+Get-AppxPackage -Name OpenAI.Codex | ForEach-Object {
+    $cli = Join-Path $_.InstallLocation 'app/resources/codex.exe'
+    if (Test-Path -LiteralPath $cli -PathType Leaf) { $cli }
+}
+```
+
+Set `executables.codex` to the reported path in your private policy. Use forward slashes or escape backslashes in JSON. Run the same command to refresh a stale path after a Store update.
+
 ## Quota snapshots and admission
 
 A pool may include multiple `quotas` observations, such as separate five-hour and weekly windows:

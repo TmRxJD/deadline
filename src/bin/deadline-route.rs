@@ -49,6 +49,8 @@ impl Pool {
 struct Policy {
     shares: BTreeMap<Pool, NonZeroU32>,
     quota_max_age_seconds: NonZeroU64,
+    #[serde(default)]
+    executables: BTreeMap<String, PathBuf>,
 }
 
 impl Policy {
@@ -57,6 +59,19 @@ impl Policy {
             || !CLI_POOLS.iter().all(|pool| self.shares.contains_key(pool))
         {
             return Err("policy must assign shares to each of the four CLI pools".into());
+        }
+        for (program, path) in &self.executables {
+            if !CLI_POOLS
+                .iter()
+                .any(|pool| pool.executable() == Some(program.as_str()))
+            {
+                return Err(format!("unknown policy executable {program:?}"));
+            }
+            if !path.is_absolute() {
+                return Err(format!(
+                    "policy executable {program:?} must be an absolute path"
+                ));
+            }
         }
         Ok(())
     }
@@ -225,7 +240,11 @@ fn recommendation(
 
     let route = match pool.executable() {
         Some(program) => {
-            let Some(executable) = locate(program) else {
+            let executable = match policy.executables.get(program) {
+                Some(path) => is_executable(path).then(|| path.clone()),
+                None => locate(program),
+            };
+            let Some(executable) = executable else {
                 return Ok(Err(Exclusion::ExecutableNotFound));
             };
             Route::Cli { executable }
@@ -525,6 +544,57 @@ mod tests {
         assert_eq!(ordered_pools(&music), [Pool::Suno]);
         assert!(matches!(music.recommendations[0].route, Route::Manual));
         assert!(music.budget_admission_required);
+    }
+
+    #[test]
+    fn uses_explicit_executable_and_excludes_stale_override() {
+        let mut policy = policy();
+        let executable = env::current_exe().unwrap();
+        policy
+            .executables
+            .insert("codex".into(), executable.clone());
+        let request = sample_request();
+        let discover_other_executables = |program: &str| {
+            assert_ne!(program, "codex");
+            all_executables(program)
+        };
+
+        let report = recommend(&policy, &request, 100, discover_other_executables).unwrap();
+        assert_eq!(ordered_pools(&report), CLI_POOLS);
+        assert!(matches!(
+            &report.recommendations[0].route,
+            Route::Cli { executable: found } if *found == executable
+        ));
+
+        policy
+            .executables
+            .insert("codex".into(), executable.join("missing"));
+        let report = recommend(&policy, &request, 100, discover_other_executables).unwrap();
+        assert_eq!(
+            report.excluded[&Pool::CodexCli],
+            Exclusion::ExecutableNotFound
+        );
+        assert_eq!(ordered_pools(&report), CLI_POOLS[1..]);
+    }
+
+    #[test]
+    fn rejects_relative_paths_and_unknown_programs_in_policy() {
+        let mut policy = policy();
+        policy
+            .executables
+            .insert("codex".into(), PathBuf::from("bin/codex"));
+        assert_eq!(
+            policy.validate().unwrap_err(),
+            "policy executable \"codex\" must be an absolute path"
+        );
+        policy.executables.clear();
+        policy
+            .executables
+            .insert("suno".into(), env::current_exe().unwrap());
+        assert_eq!(
+            policy.validate().unwrap_err(),
+            "unknown policy executable \"suno\""
+        );
     }
 
     #[test]
