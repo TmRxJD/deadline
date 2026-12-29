@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Add automatic subscription routing from bounded native quota reads, with 4:1:1:1 default weighting, durable cross-process holds, idempotent settlement, and optional Claude statusline quota capture.
-- Allow private absolute CLI paths for routing when tools such as the Windows Codex desktop CLI are outside the shell's PATH.
+- Move subscription selection, quota collection and usage holds into standalone [Model Router](https://github.com/TmRxJD/model-router). Replace prior `deadline-route` calls with `model-router` if retaining that workflow. Migrate policy and state together while idle.
+- Keep worker choice, resource budgeting and assignment accountability usable with the host alone.
 
 ## 0.1.0
 

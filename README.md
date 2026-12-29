@@ -11,7 +11,7 @@ Deadline puts that last hour in the plan. It is a standalone agent skill with an
 - **The checks still owed.** Record results by input. A repeat on unchanged input surfaces as a notice. Keep interrupted and failing checks open until a verified result or a documented blocker.
 - **The resources left to finish.** Account for time, tokens, cost, and iterations across the parent and workers. Reserve completion capacity and record reallocations. Enforcement applies at enrolled request boundaries. Unattributed or uncovered work remains an observation gap. See [Resource budgets](docs/budget.md).
 - **Drift between turns.** The local admin watch wakes on journal notifications and known time transitions, then writes durable notice proposals. Optional local model review can propose wording for the requester to approve.
-- **Worker eligibility.** An optional router evaluates a private policy and the current request before the caller reserves resources and dispatches through its host.
+- **Who can do the work?** Choose an available, authorized worker that can finish within the remaining budget. Count the handoff too.
 
 ## Install the skill
 
@@ -48,24 +48,21 @@ The [budget example](docs/budget.md#example) starts with 10,000 project tokens. 
 
 After the worker reports 210 actual input-plus-output tokens, the settlement charges the matching receipt once and releases the unused 1,790-token hold. An owner-approved transfer can move another 500 unused draft tokens to verification for an extra run. The project remains capped at 10,000. Record unknown consumption as unknown and keep its hold until a receipt can reconcile it. The journal accounts for enrolled callers, and the host controls external execution.
 
-## Optional worker routing
+## Who should take the next task?
 
-Install with `cargo install --locked --path . --bin deadline-route`. Ask the router to pick and reserve a subscription pool using native quota metadata and shared local usage:
+Imagine you have five minutes left.
+A specialist needs four minutes to get started.
+Your current model can finish the check in two.
 
-```sh
-deadline-route auto --units 1 --id draft-worker-1
-deadline-route settle --id draft-worker-1 --actual 1
-```
+Use the current model if its role permits it.
+If your host requires delegation, assign an available worker or report what is missing.
 
-Use `auto --units 1 --preview` for a quota check without a work hold. Automatic mode combines observed quota pressure with a local 4:1:1:1 usage policy. The provider percentages and local usage units measure different things. Before host dispatch, submit the selected work to Deadline budget admission. Measure actual route units and submit settlement when the work ends.
+Before assigning work, compare capability, access, setup time and cost.
+Keep enough budget to verify the result and deliver it.
+Record who actually ran the task and why any assignment changed.
 
-Use the supplied snapshot mode to inspect input or plan music generation:
-
-```sh
-deadline-route --policy examples/route-policy.json examples/route-request.json
-```
-
-The private policy lives at `~/.config/deadline/routing.json`. Automatic mode has built-in defaults when the file is absent. [Routing setup](docs/routing.md) covers state sharing, native quota sources, and Claude statusline capture.
+Use your host's native selection, your own router, or [Model Router](https://github.com/TmRxJD/model-router).
+Deadline works without any of them, even with a single model.
 
 ## Optional review of administrative wording
 
